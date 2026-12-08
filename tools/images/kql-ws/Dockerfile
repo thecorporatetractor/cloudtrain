@@ -19,7 +19,7 @@
 # /var/lib/cloudtrain/kql (root only). Licence notices: /usr/share/doc/cloudtrain-kql.
 
 # --- build: KustoLoco + patches, Kusto.Language from source ------------------------------
-FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:de4fe90a98845d75910b9769662465c84de1a934665c431279d1382b2bddc02b AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
 ARG KUSTOLOCO_COMMIT
 ARG KUSTO_LANGUAGE_COMMIT
 # 1 runs KustoLoco's BasicTests and LokqlEngineTests on the patched tree (a few minutes)
