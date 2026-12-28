@@ -1,7 +1,7 @@
 # The website VM's sidecar (docs/deploy-site-vm.md). A static binary on distroless: nothing else
 # in the image. Build from the repository root:
 #   docker build -f services/site-proxy/Dockerfile -t cloudtrain/site-proxy:dev .
-FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d74469ae4a595c6676e80a5 AS build
+FROM golang:1.27.5-bookworm@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS build
 WORKDIR /src
 COPY services/site-proxy/ ./
 RUN GOWORK=off CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/site-proxy ./cmd/site-proxy
